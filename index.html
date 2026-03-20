@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Romesh Deshmukh · Technical Support Engineer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', Arial, Helvetica, sans-serif;
+      background: #f4f6fb;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+
+    header {
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      border-bottom: 4px solid #2563eb;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    header p {
+      margin: 0.5rem 0;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    header a {
+      color: #60a5fa;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dotted #3b82f6;
+    }
+
+    header a:hover {
+      color: #93c5fd;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 2rem auto 3rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      color: #0f172a;
+      border-left: 6px solid #2563eb;
+      padding-left: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card {
+      background: white;
+      padding: 1.8rem;
+      margin-bottom: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.02), 0 2px 4px rgba(0,20,40,0.03);
+      border: 1px solid #e9eef3;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 12px 28px rgba(0,0,0,0.04);
+    }
+
+    /* ===== UPDATED CORE SKILLS SECTION ===== */
+    .core-skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 30px;
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .skill-card {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      transition: 0.3s;
+      cursor: pointer;
+      border: 1px solid #edf2f9;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.12);
+      border-color: #b3d0ff;
+    }
+
+    .skill-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 3px solid #e0e7ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px auto;
+      font-size: 30px;
+      background: #f5f9ff;
+      color: #2563eb;
+      transition: 0.2s;
+    }
+
+    .skill-card:hover .skill-icon {
+      border-color: #2563eb;
+      background: #eef2ff;
+    }
+
+    .skill-card h4 {
+      margin: 10px 0 8px 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .skill-card p {
+      font-size: 13.5px;
+      color: #5f6b7a;
+      line-height: 1.5;
+      margin: 0;
+    }
+    /* ===== END UPDATED SECTION ===== */
+
+    .exp-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .company {
+      color: #475569;
+      font-weight: 500;
+      margin: 0.25rem 0 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .company::before {
+      content: "📍";
+      font-size: 1rem;
+    }
+
+    ul {
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+      color: #334155;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+
+    .card p {
+      color: #475569;
+    }
+
+    .contact-info p {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0.75rem 0;
+      font-size: 1.05rem;
+    }
+
+    .contact-info a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dotted #2563eb;
+    }
+
+    .contact-info a:hover {
+      color: #1e40af;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    footer a {
+      color: #60a5fa;
+      text-decoration: none;
+    }
+
+    /* MODAL (unchanged) */
+    #skillModal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    #modalContent {
+      background: white;
+      padding: 2rem 2.2rem;
+      max-width: 480px;
+      width: 85%;
+      border-radius: 28px;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.2);
+      border: 1px solid #f0f4fe;
+      animation: modalFadeIn 0.2s;
+    }
+
+    #modalContent h3 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 1rem;
+      border-left: 5px solid #2563eb;
+      padding-left: 1rem;
+    }
+
+    #modalContent p {
+      font-size: 1.1rem;
+      color: #334155;
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+
+    #closeBtn {
+      background: #0f172a;
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      border: 1px solid #1e293b;
+    }
+
+    #closeBtn:hover {
+      background: #1e293b;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0.6; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.9rem; }
+      .section-title { font-size: 1.8rem; }
+      .core-skills { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Romesh Deshmukh</h1>
+  <p>Technical Support Engineer | Application Support | Web Application Support</p>
+  <p>
+    📞 <a href="tel:+919763689768">+91-9763689768</a> &nbsp;|&nbsp;
+    📧 <a href="mailto:romeshdeshmukh11@gmail.com">romeshdeshmukh11@gmail.com</a>
+  </p>
+  <p>📍 Pune, Maharashtra, India</p>
+</header>
+
+<div class="container">
+
+  <!-- ABOUT ME -->
+  <section>
+    <h2 class="section-title">About Me</h2>
+    <div class="card">
+      <p style="font-size: 1.08rem;">
+        Technical Support Engineer with experience supporting enterprise web applications, SaaS platforms, and CRM systems.  
+        Experienced in troubleshooting production issues, handling access management requests, analyzing logs, and collaborating with development teams to resolve technical incidents.  
+        Skilled in monitoring tools, API debugging, and database validation to ensure system reliability and customer satisfaction.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== UPDATED CORE SKILLS SECTION (with cards & icons) ===== -->
+  <section>
+    <h2 class="section-title">Core Skills</h2>
+    <div class="core-skills">
+      
+      <div class="skill-card" onclick="showSkill('Application Support')">
+        <div class="skill-icon">🛠️</div>
+        <h4>Application Support</h4>
+        <p>Enterprise app troubleshooting, production issue resolution</p>
+      </div>
+
+      <div class="skill-card" onclick="showSkill('Incident Management')">
+        <div class="skill-icon">🚨</div>
+        <h4>Incident Management</h4>
+        <p>SLA-driven incident coordination and priority handling</p>
+      </div>
+
+      <div class="skill-card" onclick="showSkill('Web Application Troubleshooting')">
+        <div class="skill-icon">🌐</div>
+        <h4>Web Troubleshooting</h4>
+        <p>Browser devtools, logs, frontend/backend diagnostics</p>
+      </div>
+
+      <div class="skill-card" onclick="showSkill('Root Cause Analysis')">
+        <div class="skill-icon">🔍</div>
+        <h4>Root Cause Analysis</h4>
+        <p>Deep-dive investigations, preventive solutions</p>
+      </div>
+
+      <div class="skill-card" onclick="showSkill('API Debugging')">
+        <div class="skill-icon">🔌</div>
+        <h4>API Debugging</h4>
+        <p>Postman, request/response analysis, integration fixes</p>
+      </div>
+
+      <div class="skill-card" onclick="showSkill('Access Management')">
+        <div class="skill-icon">🔐</div>
+        <h4>Access Management</h4>
+        <p>User provisioning, subscription validation, role config</p>
+      </div>
+
+      <div class="skill-card" onclick="showSkill('Database Troubleshooting')">
+        <div class="skill-icon">🗄️</div>
+        <h4>Database Troubleshooting</h4>
+        <p>SQL queries, Snowflake, data integrity validation</p>
+      </div>
+
+      <div class="skill-card" onclick="showSkill('Monitoring Tools')">
+        <div class="skill-icon">📊</div>
+        <h4>Monitoring Tools</h4>
+        <p>Datadog, logs, alerts, system health tracking</p>
+      </div>
+
+    </div>
+  </section>
+  <!-- ===== END UPDATED CORE SKILLS ===== -->
+
+  <!-- EXPERIENCE -->
+  <section>
+    <h2 class="section-title">Professional Experience</h2>
+
+    <div class="card">
+      <div class="exp-title">Technology Support Engineer</div>
+      <div class="company">NielsenIQ India Pvt Ltd | Nov 2023 – Present</div>
+      <ul>
+        <li>Provide end-to-end technical support for user access requests including subscription validation and access provisioning.</li>
+        <li>Engage with Account Management teams to verify client subscriptions and resolve user access issues.</li>
+        <li>Manage high-volume production support tickets using Microsoft Dynamics 365 and Jira.</li>
+        <li>Troubleshoot web-based enterprise applications used by global clients.</li>
+        <li>Monitor application health and performance using Datadog.</li>
+        <li>Analyze frontend issues using Browser Developer Tools and API responses through Postman.</li>
+        <li>Execute Snowflake queries to verify backend data and resolve database related incidents.</li>
+        <li>Create and track Jira defect tickets and coordinate with development teams for bug resolution.</li>
+        <li>Perform Root Cause Analysis (RCA) for recurring incidents and implement preventive solutions.</li>
+        <li>Collaborate with Subscription Development, Sales and internal support teams to ensure smooth application operations.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="exp-title">Technical Support Specialist (L2)</div>
+      <div class="company">IRYS India R & D Pvt Ltd | Sept 2022 – June 2023</div>
+      <ul>
+        <li>Provided L2 technical support for Android based applications used in jewellery retail operations.</li>
+        <li>Performed crash diagnostics and log analysis using Android Studio and device logs.</li>
+        <li>Managed support tickets through Jira and Freshdesk.</li>
+        <li>Configured backend application settings and system integrations.</li>
+        <li>Troubleshot SQL Server database issues and performed system monitoring.</li>
+        <li>Conducted live troubleshooting sessions with customers to resolve complex technical issues.</li>
+        <li>Escalated critical bugs to development and QA teams with proper diagnostics.</li>
+        <li>Supported performance tuning and stability improvements for production applications.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section>
+    <h2 class="section-title">Case Studies</h2>
+
+    <div class="card">
+      <h3>User Access & Subscription Validation</h3>
+      <p>Resolved multiple client access issues by validating subscriptions and correcting role-based permissions. Worked with account management teams to verify entitlements and configured access through Access Manager tools.</p>
+    </div>
+
+    <div class="card">
+      <h3>Production Incident – Missing Dashboard Data</h3>
+      <p>Investigated production alert where users reported missing dashboard data. Used Datadog logs, Postman API testing and Snowflake queries to identify a backend data synchronization failure. Escalated issue with detailed diagnostics leading to faster resolution.</p>
+    </div>
+
+    <div class="card">
+      <h3>Android Application Crash Investigation</h3>
+      <p>Analyzed crash logs using Android Studio and device logs. Identified application module causing memory leaks and escalated issue with root cause diagnostics to development team.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section>
+    <h2 class="section-title">Contact</h2>
+    <div class="card contact-info">
+      <p>📧 Email: <a href="mailto:romeshdeshmukh11@gmail.com">romeshdeshmukh11@gmail.com</a></p>
+      <p>📞 Phone: <a href="tel:+919763689768">+91-9763689768</a></p>
+      <p>📍 Pune, Maharashtra, India</p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>© 2026 Romesh Deshmukh · Technical Support Portfolio · <a href="#" style="color:#94a3b8;">Download as PDF</a></p>
+</footer>
+
+<!-- SKILL MODAL -->
+<div id="skillModal">
+  <div id="modalContent">
+    <h3 id="skillTitle"></h3>
+    <p id="skillDesc"></p>
+    <button id="closeBtn" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+  const skills = {
+    "Application Support": "Providing technical support for enterprise applications including troubleshooting production issues, resolving user problems, and ensuring system stability.",
+    "Incident Management": "Handling production incidents, prioritizing tickets based on severity, coordinating with teams, and ensuring timely resolution within SLA.",
+    "Web Application Troubleshooting": "Diagnosing frontend and backend issues in web applications using browser developer tools, logs, and API analysis.",
+    "Root Cause Analysis": "Identifying underlying causes of recurring technical issues and implementing preventive solutions to improve application reliability.",
+    "API Debugging": "Analyzing API requests and responses using Postman and browser developer tools to identify integration or backend errors.",
+    "Access Management": "Managing user access provisioning, validating subscriptions, and configuring role based permissions for enterprise systems.",
+    "Database Troubleshooting": "Using SQL queries to verify data integrity, investigate missing data issues, and support backend debugging.",
+    "Monitoring Tools": "Using monitoring platforms like Datadog to track system health, logs, alerts, and performance metrics."
+  };
+
+  function showSkill(skill) {
+    document.getElementById("skillTitle").innerText = skill;
+    document.getElementById("skillDesc").innerText = skills[skill] || "Detailed description not available.";
+    document.getElementById("skillModal").style.display = "flex";
+  }
+
+  function closeModal() {
+    document.getElementById("skillModal").style.display = "none";
+  }
+
+  window.onclick = function(event) {
+    const modal = document.getElementById("skillModal");
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  }
+</script>
+
+</body>
+</html>
